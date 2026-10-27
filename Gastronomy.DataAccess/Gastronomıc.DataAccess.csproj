@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Gastronomy.Entities\Gastronomy.Entities.csproj" />
+    <ProjectReference Include="..\Gastronomy.Entities\Gastronomıc.Entities.csproj" />
   </ItemGroup>
 
 </Project>

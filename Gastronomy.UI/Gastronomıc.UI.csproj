@@ -18,9 +18,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Gastronomy.Business\Gastronomy.Business.csproj" />
-    <ProjectReference Include="..\Gastronomy.DataAccess\Gastronomy.DataAccess.csproj" />
-    <ProjectReference Include="..\Gastronomy.Entities\Gastronomy.Entities.csproj" />
+    <ProjectReference Include="..\Gastronomy.Business\Gastronomıc.Business.csproj" />
+    <ProjectReference Include="..\Gastronomy.DataAccess\Gastronomıc.DataAccess.csproj" />
+    <ProjectReference Include="..\Gastronomy.Entities\Gastronomıc.Entities.csproj" />
   </ItemGroup>
 
 </Project>
