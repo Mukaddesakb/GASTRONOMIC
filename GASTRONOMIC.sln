@@ -1,15 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35527.113 d17.12
+VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.Entities", "Gastronomy.Entities\Gastronomıc.Entities.csproj", "{FD845AEE-C356-4770-8774-1CE727B02649}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.Entities", "Gastronomic.Entities\Gastronomıc.Entities.csproj", "{FD845AEE-C356-4770-8774-1CE727B02649}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.DataAccess", "Gastronomy.DataAccess\Gastronomıc.DataAccess.csproj", "{2516183B-7ED6-4DAA-9A40-56744217A4FF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.DataAccess", "Gastronomic.DataAccess\Gastronomıc.DataAccess.csproj", "{2516183B-7ED6-4DAA-9A40-56744217A4FF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.Business", "Gastronomy.Business\Gastronomıc.Business.csproj", "{540137CE-ACB1-40CC-85A8-B772FFF89D80}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.UI", "Gastronomic.UI\Gastronomıc.UI.csproj", "{B4F3FC0E-FD3D-405B-8AAE-A29AA77E9E25}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.UI", "Gastronomy.UI\Gastronomıc.UI.csproj", "{B4F3FC0E-FD3D-405B-8AAE-A29AA77E9E25}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gastronomıc.Business", "Gastronomic.Business\Gastronomıc.Business.csproj", "{ECE0D995-5F5F-4455-B20A-69C8121A1246}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -25,14 +25,14 @@ Global
 		{2516183B-7ED6-4DAA-9A40-56744217A4FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2516183B-7ED6-4DAA-9A40-56744217A4FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2516183B-7ED6-4DAA-9A40-56744217A4FF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{540137CE-ACB1-40CC-85A8-B772FFF89D80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{540137CE-ACB1-40CC-85A8-B772FFF89D80}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{540137CE-ACB1-40CC-85A8-B772FFF89D80}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{540137CE-ACB1-40CC-85A8-B772FFF89D80}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B4F3FC0E-FD3D-405B-8AAE-A29AA77E9E25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B4F3FC0E-FD3D-405B-8AAE-A29AA77E9E25}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B4F3FC0E-FD3D-405B-8AAE-A29AA77E9E25}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B4F3FC0E-FD3D-405B-8AAE-A29AA77E9E25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ECE0D995-5F5F-4455-B20A-69C8121A1246}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ECE0D995-5F5F-4455-B20A-69C8121A1246}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ECE0D995-5F5F-4455-B20A-69C8121A1246}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ECE0D995-5F5F-4455-B20A-69C8121A1246}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

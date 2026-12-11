@@ -362,4 +362,3 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /Gastronomic.UI/appsettings.json
-/Gastronomic.DataAccess/Context/GastronomicDbContext.cs
