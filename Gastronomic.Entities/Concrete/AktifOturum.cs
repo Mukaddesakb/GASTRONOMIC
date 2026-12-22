@@ -23,11 +23,11 @@ namespace Gastronomic.Entities.Concrete
         public static bool StandartUyeMi => UyelikTipi == UyelikTipi.Standart;
         public static bool PremiumMu => UyelikTipi == UyelikTipi.Premium;
 
-        public static string GosterimAdi => MevcutKullanici?.AdSoyad ?? "Misafir Şef";
+        public static string GosterimAdi => MevcutKullanici?.AdSoyad ?? "Misafir Kullanıcı";
 
         public static string RozetMetni => UyelikTipi switch
         {
-            UyelikTipi.Premium => "👑 PREMIUM ÜYE",
+            UyelikTipi.Premium => "PREMIUM ÜYE",
             UyelikTipi.Standart => $"STANDART ÜYE ({KalanTarifHakki}/{StandartGunlukTarifLimiti})",
             _ => $"MİSAFİR ({KalanTarifHakki}/{MisafirGunlukTarifLimiti})"
         };
@@ -42,6 +42,8 @@ namespace Gastronomic.Entities.Concrete
                 return Math.Max(0, limit - _kullanilanTarifSayisi);
             }
         }
+
+        public static int MisafirKalanTarifHakki => KalanTarifHakki;
 
         public static int KalanSoruHakki
         {
@@ -64,6 +66,8 @@ namespace Gastronomic.Entities.Concrete
             _aktifTarifKullanilanSoruSayisi = 0;
         }
 
+        public static void MisafirTarifHakkiKullan() => TarifHakkiKullan();
+
         public static void SoruHakkiKullan()
         {
             if (!PremiumMu)
@@ -82,7 +86,7 @@ namespace Gastronomic.Entities.Concrete
             MevcutKullanici = new Kullanici
             {
                 Id = 0,
-                AdSoyad = "Misafir Şef",
+                AdSoyad = "Misafir Kullanıcı",
                 KullaniciAdi = "misafir",
                 UyelikTipi = UyelikTipi.Misafir
             };

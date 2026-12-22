@@ -7,7 +7,9 @@
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
+            {
                 components.Dispose();
+            }
             base.Dispose(disposing);
         }
 
@@ -15,8 +17,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1380, 840);
-            this.MinimumSize = new System.Drawing.Size(1180, 720);
+            this.ClientSize = new System.Drawing.Size(1360, 820);
             this.Text = "GASTRO AI | Akıllı Mutfak & Restoran Yönetim Stüdyosu";
         }
     }

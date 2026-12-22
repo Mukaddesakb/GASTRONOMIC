@@ -9,7 +9,12 @@ namespace Gastronomic.Entities.Concrete
         public int PorsiyonSayisi { get; set; } = 1;
         public int HazirlanmaSuresiDk { get; set; }
         public string VisualPath { get; set; } = string.Empty;
-
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public string GorselPath
+        {
+            get => VisualPath;
+            set => VisualPath = value;
+        }
         // Yapay zeka veya şef tarafından girilen adım adım tarif rehberi (MySQL JSON sütunu için)
         public string HazirlanisAdimlari { get; set; } = string.Empty;
 

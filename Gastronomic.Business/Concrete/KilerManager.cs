@@ -7,6 +7,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Gastronomic.Business.Concrete
 {
+    public class KatalogOgeDto
+    {
+        public int Id { get; set; }
+        public string Ad { get; set; } = string.Empty;
+        public string Kategori { get; set; } = "Genel";
+        public string VarsayilanBirim { get; set; } = "Gram";
+    }
+
     public class KilerManager
     {
         private static readonly List<KullaniciKilerUrunu> _misafirKileri = new();
@@ -37,7 +45,7 @@ namespace Gastronomic.Business.Concrete
         {
             if (AktifOturum.MisafirMi || AktifOturum.MevcutKullanici == null)
             {
-                return _misafirKileri.OrderBy(x => x.UrunAdi).ToList();
+                return _misafirKileri.OrderBy(x => x.Kategori).ThenBy(x => x.UrunAdi).ToList();
             }
 
             int kullaniciId = AktifOturum.MevcutKullanici.Id;
@@ -46,21 +54,97 @@ namespace Gastronomic.Business.Concrete
 
             return context.KullaniciKilerleri
                 .Where(k => k.KullaniciId == kullaniciId)
-                .OrderBy(k => k.UrunAdi)
+                .OrderBy(k => k.Kategori)
+                .ThenBy(k => k.UrunAdi)
                 .ToList();
+        }
+
+        public List<string> KatalogKategorileriniGetir()
+        {
+            try
+            {
+                using var context = new GastronomicDbContext();
+                var kategoriler = context.Malzemeler
+                    .Select(m => m.Kategori)
+                    .Where(k => !string.IsNullOrWhiteSpace(k))
+                    .Distinct()
+                    .OrderBy(k => k)
+                    .ToList();
+
+                if (kategoriler.Count > 0)
+                    return kategoriler;
+            }
+            catch { }
+
+            return new List<string>
+            {
+                "Et, Kümes Hayvanları & Şarküteri",
+                "Deniz Ürünleri & Balıklar",
+                "Sebzeler",
+                "Taze Yeşillikler & Aromatik Otlar",
+                "Meyveler & Narenciye",
+                "Süt Ürünleri, Peynirler & Yumurta",
+                "Bakliyat, Tahıllar, Unlar & Makarnalar",
+                "Yağlar, Soslar, Sirkeler & Konserveler",
+                "Kuruyemiş, Tohumlar, Tatlı & Pastacılık",
+                "Baharatlar & Çeşniler"
+            };
+        }
+
+        public List<KatalogOgeDto> KatalogUrunleriniGetir(string? kategori = null, string? arama = null)
+        {
+            try
+            {
+                using var context = new GastronomicDbContext();
+                var sorgu = context.Malzemeler.AsQueryable();
+
+                if (!string.IsNullOrWhiteSpace(kategori) &&
+                    !kategori.Equals("Tüm Kategoriler", StringComparison.OrdinalIgnoreCase))
+                {
+                    sorgu = sorgu.Where(m => m.Kategori == kategori);
+                }
+
+                if (!string.IsNullOrWhiteSpace(arama))
+                {
+                    string aranan = arama.Trim().ToLower();
+                    sorgu = sorgu.Where(m => m.Ad.ToLower().Contains(aranan));
+                }
+
+                return sorgu
+                    .OrderBy(m => m.Ad)
+                    .Select(m => new KatalogOgeDto
+                    {
+                        Id = m.Id,
+                        Ad = m.Ad,
+                        Kategori = string.IsNullOrWhiteSpace(m.Kategori) ? "Genel" : m.Kategori,
+                        VarsayilanBirim = m.BirimTipi.ToString()
+                    })
+                    .ToList();
+            }
+            catch
+            {
+                return new List<KatalogOgeDto>();
+            }
+        }
+
+        public List<string> KatalogUrunAdlariniGetir()
+        {
+            return KatalogUrunleriniGetir().Select(x => x.Ad).Distinct().ToList();
         }
 
         public void UrunEkle(string urunAdi, string kategori, decimal miktar, string birim, DateTime? skt)
         {
             if (string.IsNullOrWhiteSpace(urunAdi))
-                throw new ArgumentException("Ürün adı boş bırakılamaz.");
+                throw new ArgumentException("Lütfen bir ürün adı seçin veya elle yazın.");
 
             if (miktar <= 0)
-                throw new ArgumentException("Miktar sıfırdan büyük olmalıdır.");
+                throw new ArgumentException("Miktar / adet sıfırdan büyük olmalıdır.");
 
             string temizAd = urunAdi.Trim();
-            string temizKategori = string.IsNullOrWhiteSpace(kategori) ? "Tuzlu Mutfak" : kategori.Trim();
-            string temizBirim = string.IsNullOrWhiteSpace(birim) ? "Gram" : birim.Trim();
+            string temizKategori = string.IsNullOrWhiteSpace(kategori) || kategori == "Tüm Kategoriler"
+                ? "Genel"
+                : kategori.Trim();
+            string temizBirim = string.IsNullOrWhiteSpace(birim) ? "Adet" : birim.Trim();
 
             if (AktifOturum.MisafirMi || AktifOturum.MevcutKullanici == null)
             {
@@ -70,6 +154,9 @@ namespace Gastronomic.Business.Concrete
                 if (mevcutMisafir != null)
                 {
                     mevcutMisafir.Miktar += miktar;
+                    mevcutMisafir.Birim = temizBirim;
+                    if (!string.IsNullOrWhiteSpace(kategori) && kategori != "Tüm Kategoriler")
+                        mevcutMisafir.Kategori = temizKategori;
                     mevcutMisafir.SonKullanmaTarihi = skt ?? mevcutMisafir.SonKullanmaTarihi;
                 }
                 else
@@ -95,6 +182,9 @@ namespace Gastronomic.Business.Concrete
 
             var katalogMalzeme = context.Malzemeler.FirstOrDefault(m =>
                 m.Ad.ToLower() == temizAd.ToLower());
+
+            if (katalogMalzeme != null && (temizKategori == "Genel" || string.IsNullOrWhiteSpace(temizKategori)))
+                temizKategori = katalogMalzeme.Kategori;
 
             var mevcut = context.KullaniciKilerleri.FirstOrDefault(k =>
                 k.KullaniciId == kullaniciId && k.UrunAdi.ToLower() == temizAd.ToLower());
@@ -124,10 +214,10 @@ namespace Gastronomic.Business.Concrete
             context.SaveChanges();
         }
 
-        public void UrunGuncelle(int id, decimal yeniMiktar, DateTime? yeniSkt)
+        public void UrunGuncelle(int id, decimal yeniMiktar, string? yeniBirim, DateTime? yeniSkt)
         {
             if (yeniMiktar <= 0)
-                throw new ArgumentException("Miktar sıfırdan büyük olmalıdır. Ürünü çıkarmak için Sil butonunu kullanın.");
+                throw new ArgumentException("Miktar / adet sıfırdan büyük olmalıdır. Ürünü çıkarmak için Sil butonunu kullanın.");
 
             if (AktifOturum.MisafirMi || AktifOturum.MevcutKullanici == null)
             {
@@ -135,6 +225,7 @@ namespace Gastronomic.Business.Concrete
                 if (item != null)
                 {
                     item.Miktar = yeniMiktar;
+                    if (!string.IsNullOrWhiteSpace(yeniBirim)) item.Birim = yeniBirim;
                     item.SonKullanmaTarihi = yeniSkt;
                 }
                 return;
@@ -148,6 +239,7 @@ namespace Gastronomic.Business.Concrete
                 throw new Exception("Güncellenecek kiler ürünü bulunamadı.");
 
             kayit.Miktar = yeniMiktar;
+            if (!string.IsNullOrWhiteSpace(yeniBirim)) kayit.Birim = yeniBirim;
             kayit.SonKullanmaTarihi = yeniSkt;
             context.SaveChanges();
         }
@@ -169,28 +261,6 @@ namespace Gastronomic.Business.Concrete
                 context.KullaniciKilerleri.Remove(kayit);
                 context.SaveChanges();
             }
-        }
-
-        public void OrnekKilerYukle()
-        {
-            UrunEkle("Tavuk Göğsü", "Tuzlu Mutfak", 600, "Gram", DateTime.Today.AddDays(3));
-            UrunEkle("Zeytinyağı", "Tuzlu Mutfak", 500, "Mililitre", DateTime.Today.AddMonths(6));
-            UrunEkle("Sarımsak", "Sebze & Meyve", 100, "Gram", DateTime.Today.AddDays(10));
-            UrunEkle("Krema", "Et & Süt Ürünleri", 200, "Mililitre", DateTime.Today.AddDays(4));
-            UrunEkle("Karabiber", "Baharat & Aroma", 50, "Gram", null);
-            UrunEkle("Bitter Çikolata", "Tatlı & Pastacılık", 250, "Gram", DateTime.Today.AddMonths(3));
-            UrunEkle("Tereyağı", "Tatlı & Pastacılık", 300, "Gram", DateTime.Today.AddDays(15));
-            UrunEkle("Toz Şeker", "Tatlı & Pastacılık", 1000, "Gram", null);
-        }
-
-        public List<string> KatalogUrunAdlariniGetir()
-        {
-            using var context = new GastronomicDbContext();
-            return context.Malzemeler
-                .Select(m => m.Ad)
-                .Distinct()
-                .OrderBy(ad => ad)
-                .ToList();
         }
     }
 }
